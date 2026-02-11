@@ -17,14 +17,17 @@ public class RoleDataInitializer implements CommandLineRunner {
     @Override
     public void run(String... args) throws Exception {
         // Initializing Roles
-        if (roleRepository.findByName(ERole.ROLE_USER).isEmpty()) {
-            roleRepository.save(new Role(ERole.ROLE_USER));
-        }
-        if (roleRepository.findByName(ERole.ROLE_MODERATOR).isEmpty()) {
-            roleRepository.save(new Role(ERole.ROLE_MODERATOR));
-        }
         if (roleRepository.findByName(ERole.ROLE_ADMIN).isEmpty()) {
             roleRepository.save(new Role(ERole.ROLE_ADMIN));
+        }
+        if (roleRepository.findByName(ERole.ROLE_PATIENT).isEmpty()) {
+            roleRepository.save(new Role(ERole.ROLE_PATIENT));
+        }
+        if (roleRepository.findByName(ERole.ROLE_DOCTOR).isEmpty()) {
+            roleRepository.save(new Role(ERole.ROLE_DOCTOR));
+        }
+        if (roleRepository.findByName(ERole.ROLE_PHARMACIST).isEmpty()) {
+            roleRepository.save(new Role(ERole.ROLE_PHARMACIST));
         }
     }
 }
